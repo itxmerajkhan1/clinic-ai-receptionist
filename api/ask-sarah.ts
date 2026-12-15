@@ -98,8 +98,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       220,
     );
     res.status(200).json({ aiConnected: true, reply: text, modelUsed });
-  } catch {
+  } catch (e) {
     // Timeout / API failure → client falls back to the knowledge base.
-    res.status(200).json({ aiConnected: false });
+    res.status(200).json({ aiConnected: false, error: e instanceof Error ? e.message : String(e) });
   }
 }
