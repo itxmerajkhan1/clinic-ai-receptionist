@@ -109,17 +109,41 @@ export function PatientPage() {
       {/* Hero */}
       <section className="hero" id="top">
         <div className="wrap">
-          <h1>{site.heroHeading}</h1>
-          <p>{site.heroSub}</p>
-          {site.heroImageUrl && (
-            <img src={site.heroImageUrl} alt="" style={{ width: "100%", maxHeight: 280, objectFit: "cover", borderRadius: 12, marginBottom: 16 }} />
-          )}
-          <div className="hero-badges">
-            <span className="pill">{site.consultationLine}</span>
-            <span className="pill">{hoursLabel}</span>
-            <span className="pill">Clifton &amp; Johar</span>
+          <div className="hero-grid">
+            <div>
+              <div className="eyebrow">{site.tagline}</div>
+              <h1>{site.heroHeading}</h1>
+              <p className="hero-sub">{site.heroSub}</p>
+              <div className="hero-actions">
+                <a className="btn" href="#booking">Book an appointment</a>
+                <a className="btn ghost" href="#services">View treatments</a>
+              </div>
+              <div className="hero-meta">
+                <div><b>Free</b><span>First consultation</span></div>
+                <div><b>Mon–Sat</b><span>3:00 – 9:00 PM</span></div>
+                <div><b>2 branches</b><span>Clifton &amp; Johar</span></div>
+              </div>
+              {site.heroImageUrl && (
+                <img className="hero-img" src={site.heroImageUrl} alt="" />
+              )}
+            </div>
+            <aside className="hero-panel" aria-label="Clinic details">
+              <h3>Visit us</h3>
+              <dl>
+                <dt>Consultation</dt>
+                <dd>{site.consultationLine}</dd>
+                <dt>Hours</dt>
+                <dd>{hoursLabel}<small>{settings?.sunday ?? site.sundayNote}</small></dd>
+                <dt>Branches</dt>
+                <dd>Clifton<small>Vincy Mall, Clifton Block 9</small></dd>
+                <dd style={{ marginTop: 10 }}>Johar<small>Al Khizra Heights, Gulistan-e-Johar</small></dd>
+                <dt>Appointments</dt>
+                <dd><a href={`tel:${site.bookingPhone.replace(/\s/g, "")}`}>{site.bookingPhone}</a><small>Call or WhatsApp — Sarah answers here 24/7</small></dd>
+              </dl>
+            </aside>
           </div>
-          <div className="hero-card">
+
+          <div className="hero-finder">
             <div className="field">
               <label htmlFor="hero-service">Treatment</label>
               <select id="hero-service" value={heroService} onChange={(e) => setHeroService(e.target.value)}>
@@ -132,24 +156,22 @@ export function PatientPage() {
             </div>
             <div className="field">
               <label>Branch</label>
-              <div style={{ display: "flex", gap: 8 }}>
-                <a className="btn ghost small" href="#branches" style={{ flex: 1 }}>Clifton</a>
-                <a className="btn ghost small" href="#branches" style={{ flex: 1 }}>Johar</a>
+              <div className="branch-links">
+                <a className="btn ghost small" href="#branches">Clifton</a>
+                <a className="btn ghost small" href="#branches">Johar</a>
               </div>
             </div>
-            <button className="btn" type="button" onClick={findTime}>Find a time →</button>
+            <button className="btn" type="button" onClick={findTime}>Find a time</button>
           </div>
         </div>
       </section>
 
-      {/* Stats */}
-      <div className="wrap">
-        <div className="stats">
-          <div className="stat"><b>2</b><span>Branches — Clifton &amp; Johar</span></div>
-          <div className="stat"><b>9</b><span>Services — skin, aesthetics &amp; dental</span></div>
-          <div className="stat"><b>FREE</b><span>First consultation</span></div>
-          <div className="stat"><b>Mon–Sat</b><span>3:00 PM – 9:00 PM</span></div>
-        </div>
+      {/* Fact strip */}
+      <div className="stats">
+        <div className="stat"><b>2</b><span>Branches — Clifton &amp; Johar</span></div>
+        <div className="stat"><b>9</b><span>Services — skin, aesthetics &amp; dental</span></div>
+        <div className="stat"><b>Free</b><span>First consultation, no charges</span></div>
+        <div className="stat"><b>24/7</b><span>Sarah, our AI receptionist, answers here</span></div>
       </div>
 
       {/* How it works */}
@@ -160,7 +182,7 @@ export function PatientPage() {
           <div className="grid cols-2" style={{ marginTop: 18 }}>
             {site.howItWorks.map((s, i) => (
               <div className="card" key={s.title}>
-                <span className="tag">Step {i + 1}</span>
+                <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
@@ -185,7 +207,7 @@ export function PatientPage() {
                 <h3>{s.name}</h3>
                 <p>{s.description}</p>
                 <p className="muted" style={{ fontSize: 13 }}>{s.whoFor}</p>
-                <p className="muted" style={{ fontSize: 13 }}>⏱ {s.duration}</p>
+                <p className="duration">{s.duration}</p>
                 <ul className="includes">
                   {s.includes.map((inc) => <li key={inc}>{inc}</li>)}
                 </ul>
@@ -535,7 +557,7 @@ export function PatientPage() {
       <footer className="footer" id="admin">
         <div className="wrap footer-grid">
           <div>
-            <h3>{site.clinicName}</h3>
+            <h3 className="footer-brand">{site.clinicName}</h3>
             <p>{site.tagline}</p>
             <p>{site.consultationLine}.</p>
           </div>

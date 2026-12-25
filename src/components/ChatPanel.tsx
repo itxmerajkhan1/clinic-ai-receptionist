@@ -210,7 +210,7 @@ export function ChatPanel() {
   return (
     <>
       <button className="chat-fab" type="button" onClick={() => setOpen((o) => !o)}>
-        {open ? "Close chat ✕" : "💬 Chat with Sarah"}
+        {open ? "Close chat" : "Chat with Sarah"}
       </button>
       {open && (
         <div className="chat-panel" role="dialog" aria-label="Chat with Sarah">
