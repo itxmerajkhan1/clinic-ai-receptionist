@@ -96,7 +96,11 @@ export const auth = getAuth(app);
 /** The one admin identity: the admin account's email. */
 export const ADMIN_EMAIL = CLINIC.adminEmail;
 export function isAdminUser(u: User | null): boolean {
-  return !!u && u.email === ADMIN_EMAIL && u.emailVerified;
+  // The whitelisted admin email unlocks the dashboard without email
+  // verification (Firebase verification links kept expiring for the
+  // admin). Firestore rules independently restrict admin data to this
+  // email / the admin UID; other accounts never pass this check.
+  return !!u && u.email === ADMIN_EMAIL;
 }
 
 /* ------------------------------------------------------------------ */
@@ -328,7 +332,7 @@ export function useAuth(): AuthState {
     const unsub = onAuthStateChanged(auth, (u) => {
       if (!u) setState({ status: "out", user: null });
       else if (u.email !== ADMIN_EMAIL) setState({ status: "not-admin", user: u });
-      else if (!u.emailVerified) setState({ status: "unverified", user: u });
+      // Whitelisted admin: no email-verification gate (see isAdminUser).
       else setState({ status: "in", user: u });
     });
     return unsub;

@@ -1,7 +1,7 @@
 // Admin dashboard — behind Firebase Email/Password login.
-// Dashboard ONLY for the verified admin (itxmerajkhan3109@gmail.com,
-// email verified). An unverified signed-in admin sees the verify-email
-// screen with a Resend button.
+// Dashboard ONLY for the whitelisted admin (itxmerajkhan3109@gmail.com).
+// No email-verification gate for that exact email — Firebase
+// verification links kept expiring; other accounts are turned away.
 
 import { useEffect, useMemo, useState } from "react";
 import {
